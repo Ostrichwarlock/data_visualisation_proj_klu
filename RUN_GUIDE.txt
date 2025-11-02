@@ -1,0 +1,202 @@
+═══════════════════════════════════════════════════════════════════════════
+COVID-19 DATA VISUALIZATION PROJECT - EXECUTION GUIDE
+═══════════════════════════════════════════════════════════════════════════
+
+This guide shows you exactly what commands to run to complete the analysis.
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 1: VERIFY SETUP
+═══════════════════════════════════════════════════════════════════════════
+
+Check that you have:
+✓ COVID 19 compact.xlsx in the project root
+✓ Python 3.12+ installed
+✓ uv package manager installed
+
+To verify:
+> py --version
+  (Should show 3.12.x or higher)
+
+> py -m uv --version
+  (Should show uv version)
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 2: INSTALL DEPENDENCIES (if not already done)
+═══════════════════════════════════════════════════════════════════════════
+
+Run in terminal:
+> py -m uv sync
+
+This will:
+- Create a virtual environment in .venv/
+- Install all required Python packages
+- Take ~1-3 minutes depending on internet speed
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 3: RUN DATA PREPARATION
+═══════════════════════════════════════════════════════════════════════════
+
+Run in terminal:
+> python src/prepare_data.py
+
+OR if using the virtual environment:
+> .venv\Scripts\activate
+> python src/prepare_data.py
+
+This will:
+- Load COVID_Monthly_AllCols.xlsx
+- Clean and standardize data
+- Engineer features (CFR, peaks, lags, clusters)
+- Output cleaned_covid.csv and tableau_facts.csv
+- Take ~30-120 seconds
+
+Expected output:
+✓ data/processed/cleaned_covid.csv created
+✓ data/processed/tableau_facts.csv created
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 4: RUN EXPLORATORY DATA ANALYSIS (OPTIONAL BUT RECOMMENDED)
+═══════════════════════════════════════════════════════════════════════════
+
+Option A - Using Jupyter Notebook:
+> jupyter notebook notebooks/01_eda.ipynb
+  (Opens in browser, run all cells)
+
+Option B - Using VS Code:
+1. Open notebooks/01_eda.ipynb in VS Code
+2. Select Python kernel (.venv)
+3. Run all cells (Ctrl+Shift+P → "Run All")
+
+This will:
+- Profile the data schema
+- Show data quality metrics
+- Create data_dictionary.csv
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 5: RUN ANALYSIS & GENERATE VISUALIZATIONS
+═══════════════════════════════════════════════════════════════════════════
+
+Option A - Using Jupyter Notebook:
+> jupyter notebook notebooks/02_analysis.ipynb
+  (Opens in browser, run all cells)
+
+Option B - Using VS Code:
+1. Open notebooks/02_analysis.ipynb in VS Code
+2. Select Python kernel (.venv)
+3. Run all cells
+
+This will:
+- Generate all visualizations
+- Create interactive HTML charts in figures/
+- Perform statistical analyses
+- Take ~2-5 minutes depending on data size
+
+Expected output:
+✓ ~10-15 HTML files in figures/ directory
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 6: REVIEW OUTPUTS
+═══════════════════════════════════════════════════════════════════════════
+
+1. Processed Data:
+   - data/processed/cleaned_covid.csv (for Python analysis)
+   - data/processed/tableau_facts.csv (for Tableau)
+
+2. Visualizations:
+   - figures/*.html (open in browser to view interactive charts)
+
+3. Documentation:
+   - reports/data_dictionary.csv (column definitions)
+   - reports/summary.md (fill in findings)
+   - docs/methods.md (statistical methods)
+   - docs/star_schema.md (data model)
+
+═══════════════════════════════════════════════════════════════════════════
+STEP 7: IMPORT TO TABLEAU (OPTIONAL)
+═══════════════════════════════════════════════════════════════════════════
+
+1. Open Tableau Desktop
+2. Connect to Data → Text File
+3. Select: data/processed/tableau_facts.csv
+4. Create visualizations using the prepared features
+
+Suggested views:
+- Geo map with cases by location
+- Time series with dual axis (cases + stringency)
+- Scatter: hospital beds vs CFR
+- Cluster analysis
+
+═══════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════
+
+Problem: "uv not found"
+Solution: py -m pip install uv
+
+Problem: "Excel file not found"
+Solution: Ensure COVID_Monthly_AllCols.xlsx is in project root
+
+Problem: "Module not found"
+Solution: Make sure you ran 'py -m uv sync' first
+
+Problem: Jupyter kernel issues
+Solution: 
+  > py -m pip install ipykernel
+  > py -m ipykernel install --user --name=covid_analysis
+
+Problem: Script fails with missing columns
+Solution: The pipeline handles missing columns gracefully. Check the
+         console output to see what was skipped.
+
+═══════════════════════════════════════════════════════════════════════════
+QUICK REFERENCE - ALL COMMANDS
+═══════════════════════════════════════════════════════════════════════════
+
+# One-time setup
+py -m uv sync
+
+# Run data preparation
+python src/prepare_data.py
+
+# Open notebooks (choose one)
+jupyter notebook notebooks/01_eda.ipynb
+jupyter notebook notebooks/02_analysis.ipynb
+
+# Or use VS Code to open and run notebooks directly
+
+═══════════════════════════════════════════════════════════════════════════
+WHAT GETS CREATED
+═══════════════════════════════════════════════════════════════════════════
+
+Folders created:
+✓ .venv/ (virtual environment)
+✓ data/processed/ (cleaned datasets)
+✓ figures/ (visualizations)
+✓ reports/ (data dictionary, summary)
+
+Files created:
+✓ data/processed/cleaned_covid.csv
+✓ data/processed/tableau_facts.csv
+✓ reports/data_dictionary.csv
+✓ figures/*.html (interactive visualizations)
+
+═══════════════════════════════════════════════════════════════════════════
+ESTIMATED TIME
+═══════════════════════════════════════════════════════════════════════════
+
+Initial setup: ~3-5 minutes
+Data preparation: ~1-2 minutes
+EDA notebook: ~2-3 minutes
+Analysis notebook: ~3-5 minutes
+Total: ~10-15 minutes
+
+═══════════════════════════════════════════════════════════════════════════
+NEED HELP?
+═══════════════════════════════════════════════════════════════════════════
+
+Check these files:
+- README.md (comprehensive guide)
+- docs/methods.md (technical details)
+- Console output from src/prepare_data.py (shows what worked/skipped)
+
+═══════════════════════════════════════════════════════════════════════════
